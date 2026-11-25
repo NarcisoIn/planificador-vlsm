@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/dist-newstyle
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+web/test-results
+web/playwright-report
+.git
+docs
+design-system

@@ -175,7 +175,7 @@ Cada propiedad se escribe también como fórmula lógica en un comentario (∀ p
   - `AddressSpaceBar`: barra proporcional de la red base con bloques asignados y libres, leyenda y tooltip.
   - `SubnetsTable`: IPs en fuente monoespaciada con cifras tabulares y botón para copiar. Al expandir una fila se ven la red, la máscara y el broadcast en binario, con la parte de red y la de host separadas (sirve para explicar el subneteo en la exposición).
   - `ErrorAlert` y `EmptyState`.
-- Acciones: cargar ejemplo (selector con los casos de `examples/`), calcular, limpiar, exportar CSV y descargar JSON.
+- Acciones: cargar ejemplo (selector discreto "Ejemplos" en el encabezado con los casos de `examples/`; el formulario arranca vacío y lo principal es capturar a mano), calcular, limpiar, exportar CSV y descargar JSON.
 - El CSV exportado escapa las celdas que empiezan con `=`, `+`, `-` o `@` para evitar inyección de fórmulas en Excel.
 - Estados completos: vacío, cargando, éxito, error por campo y error del servidor.
 - Toda la interfaz en español.
@@ -207,4 +207,21 @@ Cada propiedad se escribe también como fórmula lógica en un comentario (∀ p
 
 ## 11. Comandos
 
-Se completa al terminar la Fase 2 (`make setup`, `make dev`, `make test`, `make build`, `docker compose up --build`).
+Desde la raíz del repo (la ruta tiene espacios: los comandos usan rutas relativas).
+
+| Comando | Qué hace |
+|---|---|
+| `make setup` | Dependencias de las tres capas: `cabal update` + dependencias del motor, venv `api/.venv` con `.[dev]`, `npm ci` y Chromium de Playwright |
+| `make dev` | Motor compilado + API en `:8000` (recarga) + Vite en `:5173` (proxy `/api`). Ctrl+C detiene todo |
+| `make test` | `test-engine` (cabal build + test), `test-api` (pytest con el motor real + ruff), `test-web` (typecheck, lint, vitest) y `test-e2e` (build + Playwright en `:8091`) |
+| `make build` | Compila motor y frontend y construye la imagen Docker |
+| `make up` / `make down` | `docker compose up --build -d` en http://localhost:8080 / detenerlo |
+| `make screenshots` | Capturas de los 3 casos en `docs/img/` (requiere `make up`) |
+
+Sueltos:
+
+- Motor: `cd engine && cabal test`; `cabal run -v0 engine -- plan < ../examples/empresa.json`.
+- API: `cd api && ENGINE_BIN="$(cd ../engine && cabal list-bin engine)" .venv/bin/pytest`.
+- Web con API simulada: `cd web && npm run dev:mock`.
+- E2E contra el contenedor: `cd web && E2E_BASE_URL=http://localhost:8080 npx playwright test`.
+- Variables de la API: `ENGINE_BIN` (obligatoria), `STATIC_DIR` (frontend compilado), `CORS_ORIGINS` (por omisión `http://localhost:5173` en desarrollo).

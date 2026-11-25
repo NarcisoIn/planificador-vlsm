@@ -49,7 +49,7 @@ export function RequirementsEditor({ rowError }: RequirementsEditorProps) {
       </p>
 
       <div className="mt-3 overflow-x-auto rounded-md border border-border">
-        <table className="w-full min-w-[320px] text-sm">
+        <table className="w-full min-w-[320px] table-fixed text-sm">
           <thead className="bg-muted text-left text-xs text-fg-muted">
             <tr>
               <th scope="col" className="w-8 px-2 py-2 text-right font-medium">

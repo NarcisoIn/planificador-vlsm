@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Calculator, Eraser, Loader2 } from 'lucide-react'
+import { Calculator, Eraser, FlaskConical, Loader2 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { BaseNetworkForm } from '@/components/BaseNetworkForm'
@@ -8,13 +8,11 @@ import { DemoBadge, ResultsPanel, type ResultsState } from '@/components/Results
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from '@/components/ui/select'
 import { fetchHealth, requestPlan, type HealthStatus } from '@/lib/api'
 import { EXAMPLES } from '@/lib/examples'
@@ -194,7 +192,7 @@ export default function App() {
           <div>
             <h1 className="text-xl font-semibold">Planificador VLSM</h1>
             <p className="text-xs text-fg-muted">
-              Direccionamiento IPv4 con VLSM · módulo de direccionamiento del BSS
+              Subneteo IPv4 con VLSM
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -215,6 +213,28 @@ export default function App() {
                 {health.status === 'ok' ? `Motor ${health.engineVersion}` : 'Motor no disponible'}
               </Badge>
             )}
+            {/* Ejemplos: secundario y discreto; lo principal es capturar los datos a mano. */}
+            <Select value={demoId ?? ''} onValueChange={loadExample}>
+              <SelectTrigger
+                size="sm"
+                aria-label="Cargar ejemplo"
+                title="Cargar un caso de demostración (ficticio, RFC 1918)"
+                className="cursor-pointer text-fg-muted hover:bg-muted"
+              >
+                <FlaskConical aria-hidden />
+                <span>Ejemplos</span>
+              </SelectTrigger>
+              <SelectContent position="popper" align="end">
+                {EXAMPLES.map((example) => (
+                  <SelectItem key={example.id} value={example.id}>
+                    {example.label}
+                    <span className="font-data text-xs text-fg-muted">
+                      {example.request.baseNetwork}
+                    </span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <ThemeToggle />
           </div>
         </div>
@@ -238,27 +258,6 @@ export default function App() {
               {demoId && <DemoBadge />}
             </div>
 
-            <div>
-              <Label htmlFor="example-select">Cargar ejemplo</Label>
-              <Select value={demoId ?? ''} onValueChange={loadExample}>
-                <SelectTrigger id="example-select" className="mt-2 w-full">
-                  <SelectValue placeholder="Elige un caso de demostración" />
-                </SelectTrigger>
-                <SelectContent position="popper">
-                  {EXAMPLES.map((example) => (
-                    <SelectItem key={example.id} value={example.id}>
-                      {example.label}
-                      <span className="font-data text-xs text-fg-muted">
-                        {example.request.baseNetwork}
-                      </span>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <p className="mt-1 text-xs text-fg-muted">
-                Casos ficticios con rangos privados RFC 1918.
-              </p>
-            </div>
 
             <BaseNetworkForm />
             <RequirementsEditor rowError={rowError} />

@@ -16,3 +16,7 @@ test-results/
 .env
 .DS_Store
 *.log
+
+# Exportaciones de la app
+plan-vlsm-*.csv
+plan-vlsm-*.json

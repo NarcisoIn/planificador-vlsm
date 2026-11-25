@@ -11,9 +11,9 @@ interface BinaryLineProps {
 function BinaryLine({ label, address, prefix }: BinaryLineProps) {
   const { network, host } = splitBinary(address, prefix)
   return (
-    <div className="grid gap-1 sm:grid-cols-[96px_140px_minmax(0,1fr)] sm:items-baseline sm:gap-3">
+    <div className="contents">
       <dt className="text-xs font-medium text-fg-muted">{label}</dt>
-      <dd className="font-data text-sm">{address}</dd>
+      <dd className="font-data text-sm whitespace-nowrap">{address}</dd>
       <dd className="font-data text-sm break-all">
         <span className="sr-only">Bits de red: </span>
         <span className="font-semibold text-fg">{network}</span>
@@ -35,7 +35,7 @@ export function BinaryDetail({ subnet }: { subnet: Subnet }) {
         /{subnet.prefix}: <span className="font-semibold text-fg">{subnet.prefix} bits de red</span>{' '}
         | {hostBits} bits de host. Wildcard <span className="font-data">{subnet.wildcard}</span>.
       </p>
-      <dl className="mt-2 grid gap-2">
+      <dl className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-[auto_auto_minmax(0,1fr)] sm:items-baseline sm:gap-y-2">
         <BinaryLine label="Red" address={subnet.network} prefix={subnet.prefix} />
         <BinaryLine label="Máscara" address={subnet.mask} prefix={subnet.prefix} />
         <BinaryLine label="Broadcast" address={subnet.broadcast} prefix={subnet.prefix} />
