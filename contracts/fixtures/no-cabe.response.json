@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "error": {
+    "code": "DOES_NOT_FIT",
+    "message": "No cabe \"Bodega\": necesita un /27 (32 direcciones) y ya no quedan direcciones libres",
+    "field": "requirements[3]"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plan-request.schema.json",
+  "title": "PlanRequest",
+  "description": "Solicitud de plan VLSM. Las reglas semánticas (alineación de la base, prefijo <= /30, nombres únicos normalizados) las valida el motor y devuelven errores de dominio.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["baseNetwork", "requirements"],
+  "properties": {
+    "baseNetwork": {
+      "description": "Red base en CIDR. IPv4 estricta: 4 octetos 0-255 sin ceros a la izquierda.",
+      "type": "string",
+      "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])/(3[0-2]|[12]?[0-9])$"
+    },
+    "growthPercent": {
+      "description": "Holgura global en %. Se usa cuando el requerimiento no trae la suya. Por omisión 0.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 300
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/requirement" }
+    }
+  },
+  "$defs": {
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "hosts"],
+      "properties": {
+        "name": {
+          "description": "Único al comparar sin mayúsculas y con espacios recortados/colapsados.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "hosts": {
+          "description": "Direcciones utilizables necesarias, incluida la del router. Un enlace punto a punto es 2.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "growthPercent": {
+          "description": "Holgura propia en %; manda sobre la global.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300
+        }
+      }
+    }
+  }
+}

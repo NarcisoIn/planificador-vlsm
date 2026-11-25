@@ -1,0 +1,11 @@
+{
+  "baseNetwork": "10.0.5.0/24",
+  "growthPercent": 0,
+  "requirements": [
+    { "name": "Ventas", "hosts": 100 },
+    { "name": "Producción", "hosts": 50 },
+    { "name": "Administración", "hosts": 40 },
+    { "name": "Bodega", "hosts": 20 },
+    { "name": "Enlace WAN", "hosts": 2 }
+  ]
+}

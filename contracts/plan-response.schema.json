@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plan-response.schema.json",
+  "title": "PlanResponse",
+  "description": "Respuesta del motor (y cuerpo que reenvía la API). Exito u error, distinguidos por `ok`.",
+  "oneOf": [{ "$ref": "#/$defs/success" }, { "$ref": "#/$defs/failure" }],
+  "$defs": {
+    "ipv4": {
+      "type": "string",
+      "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$"
+    },
+    "cidr": {
+      "type": "string",
+      "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])/(3[0-2]|[12]?[0-9])$"
+    },
+    "percent": {
+      "description": "Porcentaje redondeado a 2 decimales, mitades hacia arriba, calculado con enteros: round_half_up(a * 10000 / b) / 100.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "count": { "type": "integer", "minimum": 0 },
+    "subnet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name", "requestedHosts", "plannedHosts", "cidr", "prefix", "mask", "wildcard",
+        "network", "firstHost", "lastHost", "broadcast", "usableAddresses", "spareAddresses"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "requestedHosts": { "type": "integer", "minimum": 1 },
+        "plannedHosts": { "description": "ceil(hosts * (100 + holgura) / 100) con enteros.", "type": "integer", "minimum": 1 },
+        "cidr": { "$ref": "#/$defs/cidr" },
+        "prefix": { "type": "integer", "minimum": 0, "maximum": 30 },
+        "mask": { "$ref": "#/$defs/ipv4" },
+        "wildcard": { "$ref": "#/$defs/ipv4" },
+        "network": { "$ref": "#/$defs/ipv4" },
+        "firstHost": { "$ref": "#/$defs/ipv4" },
+        "lastHost": { "$ref": "#/$defs/ipv4" },
+        "broadcast": { "$ref": "#/$defs/ipv4" },
+        "usableAddresses": { "description": "2^(32-prefix) - 2.", "type": "integer", "minimum": 2 },
+        "spareAddresses": { "description": "usableAddresses - plannedHosts.", "$ref": "#/$defs/count" }
+      }
+    },
+    "success": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "engineVersion", "base", "subnets", "free", "summary"],
+      "properties": {
+        "ok": { "const": true },
+        "engineVersion": { "type": "string" },
+        "base": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cidr", "totalAddresses"],
+          "properties": {
+            "cidr": { "$ref": "#/$defs/cidr" },
+            "totalAddresses": { "type": "integer", "minimum": 4 }
+          }
+        },
+        "subnets": {
+          "description": "En orden de asignación: bloque mayor primero; empates en orden de entrada.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/subnet" }
+        },
+        "free": {
+          "description": "Espacio libre como bloques CIDR alineados lo más grandes posible, en orden de dirección.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/cidr" }
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["totalAddresses", "allocatedAddresses", "freeAddresses", "baseUsagePercent", "blockEfficiencyPercent"],
+          "properties": {
+            "totalAddresses": { "$ref": "#/$defs/count" },
+            "allocatedAddresses": { "$ref": "#/$defs/count" },
+            "freeAddresses": { "$ref": "#/$defs/count" },
+            "baseUsagePercent": { "description": "allocated / total.", "$ref": "#/$defs/percent" },
+            "blockEfficiencyPercent": { "description": "suma de plannedHosts / allocated.", "$ref": "#/$defs/percent" }
+          }
+        }
+      }
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "error"],
+      "properties": {
+        "ok": { "const": false },
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "message"],
+          "properties": {
+            "code": {
+              "description": "INVALID_INPUT: JSON malformado, tipos o rangos fuera de límite. INVALID_BASE: CIDR inválido, prefijo > /30 o no alineado (sugiere el correcto). DUPLICATE_NAME: nombre repetido tras normalizar (field = el segundo). HOSTS_TOO_LARGE: un requerimiento solo necesita un bloque mayor que toda la base. DOES_NOT_FIT: el bloque ya no cabe en lo que queda (field = índice de entrada). INTERNAL_ERROR: falla de postcondición o del motor.",
+              "enum": ["INVALID_INPUT", "INVALID_BASE", "DUPLICATE_NAME", "HOSTS_TOO_LARGE", "DOES_NOT_FIT", "INTERNAL_ERROR"]
+            },
+            "message": { "description": "En español, apto para mostrarse tal cual.", "type": "string", "minLength": 1 },
+            "field": {
+              "description": "Ruta del campo culpable: baseNetwork, growthPercent, requirements, requirements[i], requirements[i].name, requirements[i].hosts, requirements[i].growthPercent. Índice i de la entrada original.",
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

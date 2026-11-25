@@ -1,0 +1,13 @@
+{
+  "baseNetwork": "192.168.50.0/24",
+  "growthPercent": 0,
+  "requirements": [
+    { "name": "Administración", "hosts": 25 },
+    { "name": "Ventas", "hosts": 100 },
+    { "name": "Enlace WAN Sucursal Norte", "hosts": 2 },
+    { "name": "Soporte Técnico", "hosts": 12 },
+    { "name": "Producción", "hosts": 28 },
+    { "name": "Gerencia", "hosts": 5 },
+    { "name": "Enlace WAN Sucursal Sur", "hosts": 2 }
+  ]
+}

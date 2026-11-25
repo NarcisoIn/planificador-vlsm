@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "engineVersion": "0.1.0",
+  "base": {
+    "cidr": "172.16.0.0/23",
+    "totalAddresses": 512
+  },
+  "subnets": [
+    {
+      "name": "Ventas",
+      "requestedHosts": 100,
+      "plannedHosts": 150,
+      "cidr": "172.16.0.0/24",
+      "prefix": 24,
+      "mask": "255.255.255.0",
+      "wildcard": "0.0.0.255",
+      "network": "172.16.0.0",
+      "firstHost": "172.16.0.1",
+      "lastHost": "172.16.0.254",
+      "broadcast": "172.16.0.255",
+      "usableAddresses": 254,
+      "spareAddresses": 104
+    },
+    {
+      "name": "Administración",
+      "requestedHosts": 25,
+      "plannedHosts": 38,
+      "cidr": "172.16.1.0/26",
+      "prefix": 26,
+      "mask": "255.255.255.192",
+      "wildcard": "0.0.0.63",
+      "network": "172.16.1.0",
+      "firstHost": "172.16.1.1",
+      "lastHost": "172.16.1.62",
+      "broadcast": "172.16.1.63",
+      "usableAddresses": 62,
+      "spareAddresses": 24
+    },
+    {
+      "name": "Producción",
+      "requestedHosts": 28,
+      "plannedHosts": 42,
+      "cidr": "172.16.1.64/26",
+      "prefix": 26,
+      "mask": "255.255.255.192",
+      "wildcard": "0.0.0.63",
+      "network": "172.16.1.64",
+      "firstHost": "172.16.1.65",
+      "lastHost": "172.16.1.126",
+      "broadcast": "172.16.1.127",
+      "usableAddresses": 62,
+      "spareAddresses": 20
+    },
+    {
+      "name": "Soporte Técnico",
+      "requestedHosts": 12,
+      "plannedHosts": 18,
+      "cidr": "172.16.1.128/27",
+      "prefix": 27,
+      "mask": "255.255.255.224",
+      "wildcard": "0.0.0.31",
+      "network": "172.16.1.128",
+      "firstHost": "172.16.1.129",
+      "lastHost": "172.16.1.158",
+      "broadcast": "172.16.1.159",
+      "usableAddresses": 30,
+      "spareAddresses": 12
+    },
+    {
+      "name": "Gerencia",
+      "requestedHosts": 5,
+      "plannedHosts": 8,
+      "cidr": "172.16.1.160/28",
+      "prefix": 28,
+      "mask": "255.255.255.240",
+      "wildcard": "0.0.0.15",
+      "network": "172.16.1.160",
+      "firstHost": "172.16.1.161",
+      "lastHost": "172.16.1.174",
+      "broadcast": "172.16.1.175",
+      "usableAddresses": 14,
+      "spareAddresses": 6
+    },
+    {
+      "name": "Enlace WAN Sucursal Norte",
+      "requestedHosts": 2,
+      "plannedHosts": 2,
+      "cidr": "172.16.1.176/30",
+      "prefix": 30,
+      "mask": "255.255.255.252",
+      "wildcard": "0.0.0.3",
+      "network": "172.16.1.176",
+      "firstHost": "172.16.1.177",
+      "lastHost": "172.16.1.178",
+      "broadcast": "172.16.1.179",
+      "usableAddresses": 2,
+      "spareAddresses": 0
+    },
+    {
+      "name": "Enlace WAN Sucursal Sur",
+      "requestedHosts": 2,
+      "plannedHosts": 2,
+      "cidr": "172.16.1.180/30",
+      "prefix": 30,
+      "mask": "255.255.255.252",
+      "wildcard": "0.0.0.3",
+      "network": "172.16.1.180",
+      "firstHost": "172.16.1.181",
+      "lastHost": "172.16.1.182",
+      "broadcast": "172.16.1.183",
+      "usableAddresses": 2,
+      "spareAddresses": 0
+    }
+  ],
+  "free": [
+    "172.16.1.184/29",
+    "172.16.1.192/26"
+  ],
+  "summary": {
+    "totalAddresses": 512,
+    "allocatedAddresses": 440,
+    "freeAddresses": 72,
+    "baseUsagePercent": 85.94,
+    "blockEfficiencyPercent": 59.09
+  }
+}
