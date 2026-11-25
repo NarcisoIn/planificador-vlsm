@@ -1,0 +1,54 @@
+cabal-version:      3.0
+name:               engine
+version:            0.1.0
+synopsis:           Motor VLSM puro y determinista del Planificador VLSM
+description:
+  Lee una solicitud JSON por stdin, calcula un plan de direccionamiento IPv4
+  con VLSM, verifica sus postcondiciones y escribe la respuesta JSON por stdout.
+license:            NONE
+build-type:         Simple
+tested-with:        GHC == 9.10.3
+
+common shared
+  default-language: GHC2021
+  ghc-options:      -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates -Wredundant-constraints
+
+library
+  import:           shared
+  hs-source-dirs:   src
+  exposed-modules:
+    IPv4
+    Network
+    Types
+    Validate
+    VLSM
+    Json
+  build-depends:
+    , base        >=4.20 && <5
+    , aeson       >=2.1  && <2.3
+    , bytestring  >=0.11 && <0.13
+    , containers  >=0.6  && <0.8
+
+executable engine
+  import:           shared
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  build-depends:
+    , base
+    , bytestring
+    , engine
+
+test-suite engine-test
+  import:           shared
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  other-modules:    Generators
+  build-depends:
+    , base
+    , aeson
+    , bytestring
+    , containers
+    , engine
+    , hspec       >=2.10 && <2.12
+    , QuickCheck  >=2.14 && <2.17

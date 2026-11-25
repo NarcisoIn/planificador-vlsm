@@ -3,7 +3,8 @@
 Fuente única de verdad entre `engine/`, `api/` y `web/`. Solo el orquestador lo cambia.
 
 - `plan-request.schema.json`: solicitud (`POST /api/plan` y stdin de `engine plan`).
-- `plan-response.schema.json`: respuesta (`oneOf` éxito/error). La API devuelve el mismo cuerpo: 200 con éxito y 422 con `{code, message, field}` en los errores de dominio.
+- `plan-response.schema.json`: respuesta (`oneOf` éxito/error). La API devuelve siempre el mismo sobre que el motor, válido contra este esquema: 200 con `{ok: true, ...}`, y en los errores `{ok: false, error: {code, message, field?}}` con 422 (dominio), 400 (entrada malformada o cuerpo > 64 KB) o 502 (motor caído, timeout o salida inválida). El cliente lee `body.error`.
+- `GET /api/health`: 200 `{"status": "ok", "engineVersion": "0.1.0"}` o 503 `{"status": "unavailable", "engineVersion": null}`.
 - `fixtures/<caso>.request.json` y `<caso>.response.json`: casos `empresa`, `crecimiento` y `no-cabe` (copias de `examples/`). Las pruebas los comparan como JSON parseado (sin importar el orden de las claves ni si `87.5` se escribe `87.50`).
 
 ## Reglas que el esquema no expresa
@@ -14,7 +15,8 @@ Fuente única de verdad entre `engine/`, `api/` y `web/`. Solo el orquestador lo
 - **Holgura**: la del requerimiento si existe, si no la global y si tampoco hay, 0.
 - **`field`**: usa el índice de la entrada original (no el de la asignación). Puede ser `baseNetwork`, `requirements`, `requirements[i]`, `requirements[i].name`, `requirements[i].hosts` o `requirements[i].growthPercent`.
 - **Normalización de nombres** para `DUPLICATE_NAME`: recortar, colapsar espacios internos y pasar a minúsculas. El `field` apunta al segundo nombre repetido.
-- **Exit codes del motor**: 0 éxito; 1 error de dominio; 2 JSON malformado o tipos incorrectos (`INVALID_INPUT`); 3 `INTERNAL_ERROR`. En todos los casos stdout lleva JSON válido según el esquema.
+- **Exit codes del motor**: 0 éxito; 1 error de dominio (`INVALID_BASE`, `DUPLICATE_NAME`, `HOSTS_TOO_LARGE`, `DOES_NOT_FIT`); 2 todo `INVALID_INPUT` (JSON malformado, tipos, claves desconocidas o rangos); 3 `INTERNAL_ERROR`. En todos los casos stdout lleva JSON válido según el esquema. La API mapea 1 → 422, 2 → 400 y 3 → 502.
+- **Nombres vacíos**: un nombre que queda vacío después de recortar espacios es `INVALID_INPUT` con `field: requirements[i].name`, igual que uno de más de 64 caracteres.
 
 ## Mensajes (en español, se muestran tal cual)
 

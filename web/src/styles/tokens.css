@@ -1,0 +1,90 @@
+/*
+ * COPIA de design-system/tokens.css (raíz del repositorio). Es la única copia permitida.
+ * No editar aquí: los cambios se hacen en design-system/tokens.css y se vuelven a copiar.
+ */
+/*
+ * Tokens del Planificador VLSM. Fuente única de colores, radios, sombras y fuentes.
+ * Se importan en web/src/index.css y se exponen a Tailwind v4 con @theme inline.
+ * Contrastes verificados (WCAG 2.1): ver MASTER.md, sección "Contraste".
+ */
+:root {
+  /* Neutros (slate) */
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-muted: #F1F5F9;          /* cabecera de tabla, fila expandida */
+  --color-border: #E2E8F0;         /* bordes de tarjetas y tablas */
+  --color-border-input: #8492A6;   /* bordes de controles: 3.16:1 */
+  --color-fg: #0F172A;
+  --color-fg-muted: #475569;
+  --color-fg-subtle: #64748B;      /* solo sobre surface/bg, nunca sobre muted */
+
+  /* Acento único: azul acero apagado */
+  --color-accent: #3A6383;
+  --color-accent-hover: #2F5270;
+  --color-accent-fg: #FFFFFF;
+  --color-accent-soft: #E6EEF4;
+  --color-accent-soft-fg: #2F5270;
+  --color-ring: #3A6383;
+
+  /* Estados, apagados */
+  --color-danger: #A23B3B;
+  --color-danger-soft: #F8ECEC;
+  --color-warning: #8A5A14;
+  --color-warning-soft: #F8F1E5;
+  --color-success: #2F6B4F;
+  --color-success-soft: #E9F3EE;
+
+  /* AddressSpaceBar: tonos del acento, se ciclan en orden de asignación */
+  --color-seg-1: #3A6383;
+  --color-seg-1-fg: #FFFFFF;
+  --color-seg-2: #5F87A6;
+  --color-seg-2-fg: #0F172A;
+  --color-seg-3: #8FAEC6;
+  --color-seg-3-fg: #0F172A;
+  --color-seg-4: #C3D4E2;
+  --color-seg-4-fg: #0F172A;
+  --color-seg-free: #E2E8F0;
+  --color-seg-free-fg: #475569;
+
+  /* Forma */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.05);
+
+  /* Tipografía (auto-hospedada con @fontsource) */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Modo oscuro opcional: mismos neutros slate, sin negro puro, acento apagado */
+.dark {
+  --color-bg: #0F172A;
+  --color-surface: #1E293B;
+  --color-muted: #273449;
+  --color-border: #334155;
+  --color-border-input: #8492A6;
+  --color-fg: #E2E8F0;
+  --color-fg-muted: #A3B1C4;
+  --color-fg-subtle: #8C9AAE;
+  --color-accent: #7FA3C2;
+  --color-accent-hover: #93B3CE;
+  --color-accent-fg: #0F172A;
+  --color-accent-soft: #24384D;
+  --color-accent-soft-fg: #C3D4E2;
+  --color-ring: #7FA3C2;
+  --color-danger: #E08A8A;
+  --color-danger-soft: #3A2328;
+  --color-warning: #D9B26F;
+  --color-warning-soft: #3A3022;
+  --color-success: #86C2A2;
+  --color-success-soft: #1F3A30;
+  --color-seg-free: #334155;
+  --color-seg-free-fg: #E2E8F0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
