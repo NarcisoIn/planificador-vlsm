@@ -1,22 +1,106 @@
-# Haskell
+# ============================================================
+# SECRETOS Y DATOS SENSIBLES: nunca se suben
+# ============================================================
+.env
+.env.*
+!.env.example
+# .env.mock solo trae la bandera del modo simulado, sin secretos
+!.env.mock
+!web/.env.mock
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+id_rsa*
+id_ed25519*
+*.kdbx
+secrets/
+credentials*.json
+service-account*.json
+*.secret
+*.token
+.netrc
+.npmrc
+.pypirc
+docker-compose.override.yml
+
+# Configuración local de Claude Code (permisos, rutas y preferencias de la máquina).
+# Los agentes compartidos de .claude/agents/ sí se versionan.
+.claude/settings.local.json
+.claude/*.local.*
+.claude/projects/
+.claude/memory/
+
+# Bases de datos y volcados locales
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+
+# ============================================================
+# Haskell (cabal / stack)
+# ============================================================
 dist-newstyle/
+dist/
 .ghc.environment.*
+cabal.project.local
+cabal.project.local~
+.stack-work/
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+*.prof
+*.hp
+*.eventlog
+
+# ============================================================
 # Python
+# ============================================================
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
+venv/
+*.egg-info/
 .pytest_cache/
 .ruff_cache/
-# Node
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ============================================================
+# Node / frontend
+# ============================================================
 node_modules/
 web/dist/
+web/.vite/
+web/coverage/
+*.tsbuildinfo
 playwright-report/
 test-results/
-# Varios
-.env
-.DS_Store
-*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Exportaciones de la app
+# ============================================================
+# Exportaciones de la app (CSV y JSON descargados desde la interfaz)
+# ============================================================
 plan-vlsm-*.csv
 plan-vlsm-*.json
+
+# ============================================================
+# Editor, sistema operativo y temporales
+# ============================================================
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
