@@ -104,3 +104,6 @@ plan-vlsm-*.json
 Thumbs.db
 *.log
 *.tmp
+
+# Prompt de trabajo interno (no se publica)
+PROMPT-INICIAL.md
